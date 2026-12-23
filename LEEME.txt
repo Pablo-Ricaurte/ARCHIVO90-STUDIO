@@ -1,0 +1,15 @@
+ARCHIVO 90 STUDIO · Página web
+
+Abrir: doble clic en index.html.
+
+Poner las fotos reales
+Guarda las fotos en assets/img/ con estos nombres y aparecen solas:
+   jersey-01-frente.webp   jersey-01-espalda.webp   jersey-01-detalle.webp
+   (el número es el id de cada camiseta en catalogo.js, del 01 al 10)
+Vertical 4:5, ideal 1200 x 1500 px. Si solo tienes una foto, usa el nombre "frente".
+Para más vistas, agrega otra ruta en imagenes: [ ] dentro de catalogo.js.
+
+Cambiar precio, WhatsApp o camisetas: todo está en catalogo.js.
+Cambiar el video del inicio: reemplaza assets/video/hero-scrub.mp4 (computadora)
+y assets/video/hero-scrub-movil.mp4 (celular). El ritmo se ajusta en RITMO, dentro de app.js.
+Al publicar: en index.html, og:image necesita la dirección completa de la web.
