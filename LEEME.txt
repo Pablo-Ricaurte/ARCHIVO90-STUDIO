@@ -18,12 +18,15 @@ Reemplaza assets/img/temporada-actual.webp, con el mismo nombre. Horizontal 4:3,
 
 Equipos bajo pedido
 Se editan en equiposTemporada, al inicio de catalogo.js. Con destacado: true salen tambien como etiqueta en la pagina.
+En camisetas pones los botones de cada equipo: ["Local", "Visita"].
 
 Medidas de la guía de tallas
 Están en MEDIDAS, al inicio de catalogo.js. Son de referencia: mide tus camisetas,
 corrige los números y pon  confirmadas: true  para quitar el aviso.
 
 Cambiar precio, WhatsApp o camisetas: todo está en catalogo.js.
+Los precios van con punto (47.99) y la pagina los muestra con coma. Fan y Player estan en preciosTemporada.
+Si cambias el precio retro, cambialo tambien en las lineas 8 y 12 de index.html (lo que sale en Google y al compartir el enlace).
 Cambiar el video del inicio: reemplaza assets/video/hero-scrub.mp4 (computadora)
 y assets/video/hero-scrub-movil.mp4 (celular). El ritmo se ajusta en RITMO, dentro de app.js.
 Al publicar: en index.html, og:image necesita la dirección completa de la web.

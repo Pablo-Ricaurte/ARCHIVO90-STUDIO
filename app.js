@@ -18,20 +18,32 @@ $$("[data-wa=hola]").forEach(a => a.href = enlaceWa("Hola Archivo 90 Studio, qui
 
 $$("[data-wa=temporada]").forEach(a => a.href = enlaceWa(TIENDA.mensajeTemporada));
 $$("[data-wa$=Version]").forEach(a => a.href = enlaceWa(TIENDA.mensajeTemporada.replace("Fan o Player Version", a.dataset.wa)));
+/* Precios: se editan en catalogo.js */
+const usd = n => `$${n.toFixed(2).replace(".", ",")} USD`;
+const precios = { retro: TIENDA.precio, ...TIENDA.preciosTemporada };
+$$("[data-precio]").forEach(e => { const n = precios[e.dataset.precio]; if (n) e.textContent = usd(n); });
+
 /* Equipos bajo pedido: etiquetas en la página y ventana con la lista completa. Cada uno abre WhatsApp */
 const equipos = TIENDA.equiposTemporada || [], ventana = $("#equipos");
-function enlaceEquipo(e) {
-  const li = nodo("li"), a = nodo("a", "", e.nombre), nombre = (e.grupo === "Selecciones" ? "la " : "") + e.nombre;
-  a.href = enlaceWa(`Hola, quiero consultar la camiseta de ${nombre} de la temporada actual bajo pedido (Fan o Player Version).`);
-  a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", `Consultar ${e.nombre}, ${e.camiseta}, por WhatsApp`);
-  li.append(a); return li;
+function aWhatsEquipo(e, texto, camiseta) {
+  const a = nodo("a", "", texto), nombre = (e.grupo === "Selecciones" ? "la " : "") + e.nombre;
+  a.href = enlaceWa(`Hola, quiero consultar la camiseta ${camiseta ? `de ${camiseta.toLowerCase()} ` : ""}de ${nombre} de la temporada actual bajo pedido (Fan o Player Version).`);
+  a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", `Consultar ${e.nombre}${camiseta ? `, ${camiseta}` : ""}, por WhatsApp`);
+  return a;
+}
+function etiquetaEquipo(e) { const li = nodo("li"); li.append(aWhatsEquipo(e, e.nombre)); return li; }
+function fichaEquipo(e) {
+  const li = nodo("li"), botones = nodo("div", "q-kits");
+  botones.append(...(e.camisetas || []).map(c => aWhatsEquipo(e, c, c)));
+  li.append(aWhatsEquipo(e, e.nombre), botones); li.firstChild.className = "q-nombre";
+  return li;
 }
 $(".equipos").hidden = !equipos.length;
-$(".equipos ul").prepend(...equipos.filter(e => e.destacado).map(enlaceEquipo));
+$(".equipos ul").prepend(...equipos.filter(e => e.destacado).map(etiquetaEquipo));
 $(".ver-equipos").textContent = `Ver los ${equipos.length} equipos`;
 $(".q-grupos").replaceChildren(...[...new Set(equipos.map(e => e.grupo))].flatMap(g => {
   const ul = nodo("ul");
-  ul.append(...equipos.filter(e => e.grupo === g).map(e => { const li = enlaceEquipo(e); li.firstChild.append(nodo("small", "", e.camiseta)); return li; }));
+  ul.append(...equipos.filter(e => e.grupo === g).map(fichaEquipo));
   return [nodo("h3", "", g), ul];
 }));
 $(".ver-equipos").addEventListener("click", () => { ventana.showModal(); $(".q-in").scrollTop = 0; });
@@ -113,7 +125,7 @@ function carta(c) {
   a.href = pedido(c, textoDorsal(c.dorsales[0])); a.target = "_blank"; a.rel = "noopener";
   a.setAttribute("aria-label", `Pedir ${nombreDe(c)} por WhatsApp`);
   a.innerHTML = '<svg aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir</span>';
-  base.append(nodo("strong", "", `$${TIENDA.precio} USD`), a);
+  base.append(nodo("strong", "", usd(TIENDA.precio)), a);
   li.append(abre, h, p, base); li.setAttribute("data-ver", ""); li.cargar = f.cargar; return li;
 }
 const cartas = CATALOGO.map(c => ({ c, el: carta(c) }));
@@ -240,7 +252,6 @@ function leer() {
   } catch { lineas = []; }
 }
 const guardar = () => { try { localStorage.setItem(LLAVE, JSON.stringify(lineas)); } catch {} };
-const usd = n => `$${n} USD`;
 
 function agregar(c, dorsal) {
   const igual = lineas.find(l => l.id === c.id && l.texto === dorsal.texto);

@@ -6,33 +6,36 @@
 const TIENDA = {
   whatsapp: "593987451659",            // código de país + número, sin + ni espacios
   coleccion: "Colección 1: Retro Magic Collection",
+  /* Precios en dólares. Los centavos van con punto: 47.99. La página los muestra con coma. */
   precio: 47.99,
+  preciosTemporada: { fan: 38.99, player: 43.99 },
   mensajeTemporada: "Hola, quiero consultar una camiseta de temporada actual bajo pedido (Fan o Player Version).",
 
   /* Equipos de temporada actual bajo pedido. Se ven en la ventana "Ver los 20 equipos".
      Para agregar uno, copia una línea y cambia el nombre. El número del botón se actualiza solo.
+     camisetas: ["Local", "Visita"]  son los botones de cada equipo. Si de uno solo consigues una, deja ["Local"].
      destacado: true  lo muestra también como etiqueta en la página. */
   equiposTemporada: [
-    { nombre: "Real Madrid", camiseta: "Local", grupo: "Clubes", destacado: true },
-    { nombre: "FC Barcelona", camiseta: "Local", grupo: "Clubes", destacado: true },
-    { nombre: "Manchester City", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Liverpool", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Arsenal", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Manchester United", camiseta: "Local", grupo: "Clubes", destacado: true },
-    { nombre: "Chelsea", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Bayern Múnich", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Borussia Dortmund", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Paris Saint-Germain", camiseta: "Local", grupo: "Clubes", destacado: true },
-    { nombre: "AC Milan", camiseta: "Local", grupo: "Clubes", destacado: true },
-    { nombre: "Inter de Milán", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Juventus", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Atlético de Madrid", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Inter Miami", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Al-Nassr", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Boca Juniors", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "River Plate", camiseta: "Local", grupo: "Clubes" },
-    { nombre: "Selección Argentina", camiseta: "Local", grupo: "Selecciones", destacado: true },
-    { nombre: "Selección de España", camiseta: "Local", grupo: "Selecciones", destacado: true }
+    { nombre: "Real Madrid", camisetas: ["Local", "Visita"], grupo: "Clubes", destacado: true },
+    { nombre: "FC Barcelona", camisetas: ["Local", "Visita"], grupo: "Clubes", destacado: true },
+    { nombre: "Manchester City", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Liverpool", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Arsenal", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Manchester United", camisetas: ["Local", "Visita"], grupo: "Clubes", destacado: true },
+    { nombre: "Chelsea", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Bayern Múnich", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Borussia Dortmund", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Paris Saint-Germain", camisetas: ["Local", "Visita"], grupo: "Clubes", destacado: true },
+    { nombre: "AC Milan", camisetas: ["Local", "Visita"], grupo: "Clubes", destacado: true },
+    { nombre: "Inter de Milán", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Juventus", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Atlético de Madrid", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Inter Miami", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Al-Nassr", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Boca Juniors", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "River Plate", camisetas: ["Local", "Visita"], grupo: "Clubes" },
+    { nombre: "Selección Argentina", camisetas: ["Local", "Visita"], grupo: "Selecciones", destacado: true },
+    { nombre: "Selección de España", camisetas: ["Local", "Visita"], grupo: "Selecciones", destacado: true }
   ]
 };
 

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archivo 90 Studio</title>
 <meta name="claude:search" content="Tienda de camisetas de fútbol retro de Archivo 90 Studio, en Quito. Un hero con video que avanza con el scroll, catálogo de 10 camisetas retro con filtro por talla, bloque de temporada actual bajo pedido, comparativa Fan y Player, guía de tallas y pedido por WhatsApp. Fondo negro con rojo vino y beige.">
-<meta name="description" content="Camisetas de fútbol retro en Quito, con envíos a todo el Ecuador. Colección 1: Retro Magic Collection a $48 USD. Fan y Player Version de la temporada actual, bajo pedido.">
+<meta name="description" content="Camisetas de fútbol retro en Quito, con envíos a todo el Ecuador. Colección 1: Retro Magic Collection a $47,99 USD. Fan y Player Version de la temporada actual, bajo pedido.">
 <meta name="theme-color" content="#0A0A0A">
 <!-- PASO AL PUBLICAR: pon aquí la dirección final de la web -->
 <meta property="og:title" content="Archivo 90 Studio">
-<meta property="og:description" content="10 joyas históricas retro a $48 USD. Quito, Ecuador.">
+<meta property="og:description" content="10 joyas históricas retro a $47,99 USD. Quito, Ecuador.">
 <meta property="og:image" content="assets/img/og.jpg">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -63,7 +63,7 @@
   <div class="ancho">
     <header class="cab-col" data-ver>
       <h2>Colección 1:<br>Retro Magic Collection</h2>
-      <div class="cab-precio"><strong>$47.99 USD</strong><p>10 joyas históricas, corte retro</p></div>
+      <div class="cab-precio"><strong data-precio="retro">$47,99 USD</strong><p>10 joyas históricas, corte retro</p></div>
     </header>
     <!-- Fan y Player llevan a Temporada Actual. Retro lleva a la explicación completa -->
     <div class="plugs" data-ver>
@@ -98,9 +98,14 @@
   <div class="ancho">
     <h2 class="temp-titulo" data-ver>Temporada Actual&nbsp;— <br>Bajo Pedido</h2>
     <div class="temp-caja" data-ver>
-      <figure><img src="assets/img/temporada-actual.webp" width="1600" height="1200" loading="lazy" alt="Camisetas de la temporada actual, disponibles bajo pedido"></figure>
+      <figure><img src="assets/img/Temporada_actual.jpeg" width="1600" height="1200" loading="lazy" alt="Camisetas de la temporada actual, disponibles bajo pedido"></figure>
       <div class="temp-tx">
         <p>¿Buscas la camiseta que tu equipo usa hoy? La conseguimos bajo pedido, en Fan Version o Player Version.</p>
+        <dl class="desde">
+          <div><dt>Fan Version</dt><dd class="d-corte">Corte regular, uso diario</dd><dd class="d-precio">Desde <strong data-precio="fan">$38,99 USD</strong></dd></div>
+          <div><dt>Player Version</dt><dd class="d-corte">Corte ajustado (slim fit), tela técnica</dd><dd class="d-precio">Desde <strong data-precio="player">$43,99 USD</strong></dd></div>
+        </dl>
+        <p class="nota-precio">Dorsal y parches adicionales se cotizan por WhatsApp según el equipo.</p>
         <div class="equipos" hidden><h3>Equipos disponibles bajo pedido</h3><ul><li><button class="ver-equipos" type="button">Ver los 20 equipos</button></li></ul></div>
         <a class="wa" data-wa="temporada" target="_blank" rel="noopener" href="https://wa.me/593987451659?text=Hola%2C%20quiero%20consultar%20una%20camiseta%20de%20temporada%20actual%20bajo%20pedido%20%28Fan%20o%20Player%20Version%29."><svg><use href="#i-wa"/></svg><span>Consultar un equipo</span></a>
       </div>
@@ -191,7 +196,7 @@
 <!-- Foto del equipo: reemplaza assets/img/ballenita-fc.webp (horizontal, ideal 2000 x 1125 px) -->
 <section class="ballenita" id="ballenita">
   <div class="ancho">
-    <h2 data-ver>Nosotros vestimos al FC Ballenita </h2>
+    <h2 data-ver>Nosotros vestimos al Ballenita FC</h2>
     <figure data-ver><img src="assets/img/ballenita-fc.webp" width="1920" height="1080" loading="lazy" alt="Camiseta del Ballenita FC, con el escudo de la ballena bordado"></figure>
     <div class="bal-tx" data-ver>
       <p>Es nuestro club. Diseñamos su camiseta desde cero: el azul, el patrón lavanda, el escudo y el dorsal.</p>
@@ -238,7 +243,7 @@
     <div class="m-tx">
       <span class="sello"></span>
       <h2 id="m-nombre"></h2><p class="m-det"></p>
-      <div class="m-datos"><dl><div><dt>Talla</dt><dd class="m-talla"></dd></div><div><dt>Precio</dt><dd>$47.99 USD</dd></div></dl><button class="enlace" type="button" data-medidas="modal">Guía de tallas</button></div>
+      <div class="m-datos"><dl><div><dt>Talla</dt><dd class="m-talla"></dd></div><div><dt>Precio</dt><dd data-precio="retro">$47,99 USD</dd></div></dl><button class="enlace" type="button" data-medidas="modal">Guía de tallas</button></div>
       <fieldset class="m-dorsal"><legend>Dorsal</legend><div class="seg"></div>
         <div class="m-libre" hidden><label for="l-nombre">Nombre<input id="l-nombre" maxlength="14" autocomplete="off"></label><label for="l-num">Número<input id="l-num" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>
       </fieldset>
@@ -250,10 +255,15 @@
 
 <!-- EQUIPOS DE TEMPORADA ACTUAL: la lista se edita en catalogo.js -->
 <dialog class="modal ventana-equipos" id="equipos" aria-labelledby="q-titulo">
+  <button class="redondo cierra" type="button" aria-label="Cerrar lista de equipos"><i></i><i></i></button>
   <div class="q-in">
-    <button class="redondo cierra" type="button" aria-label="Cerrar lista de equipos"><i></i><i></i></button>
     <h2 id="q-titulo">Equipos disponibles bajo pedido (Temporada Actual)</h2>
     <p>Disponibles en Fan Version y Player Version. Selecciona un equipo para consultarlo por WhatsApp.</p>
+    <dl class="desde">
+      <div><dt>Fan Version</dt><dd class="d-corte">Corte regular, uso diario</dd><dd class="d-precio">Desde <strong data-precio="fan">$38,99 USD</strong></dd></div>
+      <div><dt>Player Version</dt><dd class="d-corte">Corte ajustado (slim fit), tela técnica</dd><dd class="d-precio">Desde <strong data-precio="player">$43,99 USD</strong></dd></div>
+    </dl>
+    <p class="nota-precio">Dorsal y parches adicionales se cotizan por WhatsApp según el equipo.</p>
     <div class="q-grupos"></div>
   </div>
 </dialog>
