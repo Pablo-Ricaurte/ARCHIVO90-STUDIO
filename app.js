@@ -1,5 +1,5 @@
 /* ARCHIVO 90 STUDIO · Comportamiento
-   1 Utilidades  2 WhatsApp  3 Catálogo  4 Modal y galería  5 Tallas  6 Hero con scroll  7 Entradas y menú */
+   1 Utilidades  2 WhatsApp  3 Catálogo  4 Modal y galería  4b Carrito  5 Tallas y medidas  6 Hero con scroll  7 Entradas y menú */
 "use strict";
 {
 /* 1 · UTILIDADES -------------------------------------------------- */
@@ -13,13 +13,36 @@ document.documentElement.classList.add("js");
 const enlaceWa = texto => `https://wa.me/${TIENDA.whatsapp}?text=${encodeURIComponent(texto)}`;
 const textoDorsal = d => d.lisa ? "Lisa / sin dorsal" : d.libre ? "a elección" : `${d.nombre} #${d.numero}`;
 const nombreDe = c => `${c.equipo} ${c.temporada} (${c.detalle})`;
-
-/*-------------------- MENSAJE PERSONALIZADP DE WHATS ------------------*/
-
 const pedido = (c, dorsal) => enlaceWa(`Hola Archivo 90 Studio, quiero pedir de la ${TIENDA.coleccion}: ${nombreDe(c)}, ${c.version}, talla ${c.talla}, dorsal ${dorsal}.`);
 $$("[data-wa=hola]").forEach(a => a.href = enlaceWa("Hola Archivo 90 Studio, quiero información de la " + TIENDA.coleccion + "."));
 
-/*-------------------------------------------------------------------- */
+$$("[data-wa=temporada]").forEach(a => a.href = enlaceWa(TIENDA.mensajeTemporada));
+$$("[data-wa$=Version]").forEach(a => a.href = enlaceWa(TIENDA.mensajeTemporada.replace("Fan o Player Version", a.dataset.wa)));
+/* Equipos bajo pedido: etiquetas en la página y ventana con la lista completa. Cada uno abre WhatsApp */
+const equipos = TIENDA.equiposTemporada || [], ventana = $("#equipos");
+function enlaceEquipo(e) {
+  const li = nodo("li"), a = nodo("a", "", e.nombre), nombre = (e.grupo === "Selecciones" ? "la " : "") + e.nombre;
+  a.href = enlaceWa(`Hola, quiero consultar la camiseta de ${nombre} de la temporada actual bajo pedido (Fan o Player Version).`);
+  a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", `Consultar ${e.nombre}, ${e.camiseta}, por WhatsApp`);
+  li.append(a); return li;
+}
+$(".equipos").hidden = !equipos.length;
+$(".equipos ul").prepend(...equipos.filter(e => e.destacado).map(enlaceEquipo));
+$(".ver-equipos").textContent = `Ver los ${equipos.length} equipos`;
+$(".q-grupos").replaceChildren(...[...new Set(equipos.map(e => e.grupo))].flatMap(g => {
+  const ul = nodo("ul");
+  ul.append(...equipos.filter(e => e.grupo === g).map(e => { const li = enlaceEquipo(e); li.firstChild.append(nodo("small", "", e.camiseta)); return li; }));
+  return [nodo("h3", "", g), ul];
+}));
+$(".ver-equipos").addEventListener("click", () => { ventana.showModal(); $(".q-in").scrollTop = 0; });
+$(".cierra", ventana).addEventListener("click", () => ventana.close());
+ventana.addEventListener("click", e => { if (e.target === ventana) ventana.close(); });
+/* Cómo queda cada corte */
+const CORTE = {
+  "Retro": "Corte híbrido entre slim fit y clásico: ajuste estilizado sin perder comodidad.",
+  "Fan Version": "Corte regular, fiel a tu talla de siempre.",
+  "Player Version": "Corte ajustado. Si prefieres un calce normal o dudas entre dos tallas, sube una."
+};
 
 /* Segmentos (radios con forma de selector) */
 function segmento(caja, nombre, opciones, elegido, alCambiar) {
@@ -119,16 +142,18 @@ function filtrar() {
 }
 const ponFiltro = (talla, version) => { filtro.talla = talla; filtro.version = version; marcar("talla", talla); marcar("version", version); filtrar(); };
 segmento($("#f-talla"), "talla", [["Todas", "Todas"], ["S", "S"], ["M", "M"], ["L", "L"]], "Todas", v => { filtro.talla = v; filtrar(); });
-segmento($("#f-version"), "version", [["Todas", "Todas"], ["Fan Version", "Fan Version"], ["Player Version", "Player Version"]], "Todas", v => { filtro.version = v; filtrar(); });
+/* el filtro de versión solo se muestra si el catálogo tiene más de una */
+const versiones = [...new Set(CATALOGO.map(c => c.version))];
+segmento($("#f-version"), "version", [["Todas", "Todas"], ...versiones.map(v => [v, v])], "Todas", v => { filtro.version = v; filtrar(); });
+$(".por-version").hidden = versiones.length < 2;
 $(".filtros").addEventListener("submit", e => e.preventDefault());
 $(".vacio button").addEventListener("click", () => ponFiltro("Todas", "Todas"));
 const irColeccion = () => $(".filtros").scrollIntoView({ behavior: quieto.matches ? "auto" : "smooth", block: "start" });
-$$("[data-filtra]").forEach(b => b.addEventListener("click", () => { ponFiltro("Todas", b.dataset.filtra); irColeccion(); }));
 filtrar();
 
 /* 4 · MODAL Y GALERÍA --------------------------------------------- */
 const modal = $("#modal"), galeria = $(".galeria"), pista = $(".pista"), minis = $(".minis");
-let actual = 0, total = 0, abierta = 0;
+let actual = 0, total = 0, abierta = 0, abiertaCamiseta = null;
 
 function marcarFoto(i) {
   actual = i;
@@ -173,16 +198,14 @@ modal.addEventListener("keydown", e => {
 });
 
 function abrirModal(c) {
-  let d = c.dorsales[0];
+  let d = c.dorsales[0], eleccionDorsal = null;
   const f = respaldo(d), yo = ++abierta;
   montarGaleria([f], []);
   fotosDe(c).then(fotos => { if (yo === abierta && fotos.length) montarGaleria(fotos.map((r, i) => vistaFoto(r, c, i, fotos.length)), fotos.length > 1 ? fotos.map(mini) : []); });
   const s = $(".m-tx .sello"); s.className = sello(c).className; s.textContent = c.version;
   $("#m-nombre").textContent = `${c.equipo} ${c.temporada}`; $(".m-det").textContent = c.detalle;
   $(".m-talla").textContent = c.talla; $(".m-nota").textContent = c.nota || "";
-  $(".m-calce").textContent = c.version === "Player Version"
-    ? "Corte ajustado. Si prefieres un calce normal, te conviene una talla más que la de siempre."
-    : "Corte regular, fiel a tu talla de siempre.";
+  $(".m-calce").textContent = CORTE[c.version] || "";
   const libre = $(".m-libre"), nom = $("#l-nombre"), num = $("#l-num"); nom.value = num.value = "";
   const refresca = () => {
     let texto = textoDorsal(d), impreso = d;
@@ -192,14 +215,101 @@ function abrirModal(c) {
       impreso = { nombre: a, numero: b };
       if (a || b) texto = [a, b && "#" + b].filter(Boolean).join(" ");
     }
+    eleccionDorsal = { texto, impreso };
     libre.hidden = !d.libre; f.dorsal(impreso); $(".m-tx .wa").href = pedido(c, texto);
   };
   nom.oninput = num.oninput = refresca;
   segmento($(".m-dorsal .seg"), "dorsal", c.dorsales.map((x, i) => [String(i), x.lisa ? "Lisa, sin dorsal" : x.libre ? "A elección" : textoDorsal(x)]), "0", i => { d = c.dorsales[+i]; refresca(); });
+  $(".agregar").onclick = () => { agregar(c, eleccionDorsal); modal.close(); abrirCarrito(); };
+  abiertaCamiseta = c;
   refresca(); modal.showModal(); $(".m-in").scrollTop = 0;
 }
-$(".cierra").addEventListener("click", () => modal.close());
+$(".cierra", modal).addEventListener("click", () => modal.close());
 modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+/* 4b · CARRITO ----------------------------------------------------
+   Se guarda en este navegador. Cada línea es { id, texto, impreso, n }:
+   camiseta, dorsal en palabras, dorsal para imprimir en la miniatura y cantidad. */
+const carrito = $("#carrito"), LLAVE = "a90-carrito";
+const camiseta = id => CATALOGO.find(c => c.id === id);
+let lineas = [];
+function leer() {
+  try {
+    const x = JSON.parse(localStorage.getItem(LLAVE) || "[]");
+    lineas = Array.isArray(x) ? x.filter(l => l && camiseta(l.id) && typeof l.texto === "string" && l.n > 0).map(l => ({ id: l.id, texto: l.texto, impreso: l.impreso || { lisa: true }, n: Math.min(20, Math.floor(l.n)) || 1 })) : [];
+  } catch { lineas = []; }
+}
+const guardar = () => { try { localStorage.setItem(LLAVE, JSON.stringify(lineas)); } catch {} };
+const usd = n => `$${n} USD`;
+
+function agregar(c, dorsal) {
+  const igual = lineas.find(l => l.id === c.id && l.texto === dorsal.texto);
+  if (igual) igual.n = Math.min(20, igual.n + 1); else lineas.push({ id: c.id, texto: dorsal.texto, impreso: dorsal.impreso, n: 1 });
+  guardar(); pintarCarrito();
+}
+function mensajeCarrito(unidades, suma) {
+  const lista = lineas.map((l, i) => { const c = camiseta(l.id); return `${i + 1}. ${nombreDe(c)}, ${c.version}, talla ${c.talla}, dorsal ${l.texto}${l.n > 1 ? `, ${l.n} unidades` : ""}: ${usd(l.n * TIENDA.precio)}`; });
+  return `Hola Archivo 90 Studio, quiero hacer este pedido de la ${TIENDA.coleccion}:\n\n${lista.join("\n")}\n\nTotal: ${usd(suma)} (${unidades === 1 ? "1 camiseta" : unidades + " camisetas"})`;
+}
+function lineaCarrito(l) {
+  const c = camiseta(l.id), li = nodo("li"), f = respaldo(l.impreso), tx = nodo("div", "c-tx"), pie = nodo("div", "c-pie");
+  portadaDe(c).then(r => { if (r) f.poner(r, ""); });
+  const quien = `${c.equipo} ${c.temporada}, dorsal ${l.texto}`;
+  tx.append(nodo("h3", "", `${c.equipo} ${c.temporada}`), nodo("p", "", `${c.version}, talla ${c.talla}`), nodo("p", "", l.texto === "a elección" ? "Dorsal a elección" : l.texto));
+  const paso = nodo("div", "paso"), menos = nodo("button", "", "−"), cant = nodo("span", "", l.n), mas = nodo("button", "", "+");
+  menos.type = mas.type = "button"; menos.disabled = l.n < 2; mas.disabled = l.n > 19;
+  menos.setAttribute("aria-label", `Una menos de ${quien}`); mas.setAttribute("aria-label", `Una más de ${quien}`);
+  const cambia = (d, cual) => { l.n += d; guardar(); const i = lineas.indexOf(l); pintarCarrito(); const b = $$(".c-lista li")[i]?.querySelectorAll(".paso button"); (b?.[cual].disabled ? b[1 - cual] : b?.[cual])?.focus(); };
+  menos.onclick = () => cambia(-1, 0); mas.onclick = () => cambia(1, 1);
+  paso.append(menos, cant, mas);
+  const quita = nodo("button", "enlace", "Eliminar"); quita.type = "button"; quita.setAttribute("aria-label", `Eliminar ${quien}`);
+  quita.onclick = () => { lineas = lineas.filter(x => x !== l); guardar(); pintarCarrito(); $(".cierra", carrito).focus({ focusVisible: false }); };
+  pie.append(paso, quita); tx.append(pie);
+  li.append(f, tx, nodo("strong", "c-precio", usd(l.n * TIENDA.precio))); return li;
+}
+function pintarCarrito() {
+  const n = lineas.reduce((s, l) => s + l.n, 0), suma = n * TIENDA.precio, globo = $(".globo");
+  globo.hidden = !n; if (globo.textContent !== String(n)) { globo.textContent = n; globo.classList.remove("late"); void globo.offsetWidth; globo.classList.add("late"); }
+  $(".abre-carrito").setAttribute("aria-label", n ? `Abrir carrito, ${n === 1 ? "1 camiseta" : n + " camisetas"}` : "Abrir carrito, vacío");
+  carrito.classList.toggle("sin", !n);
+  $(".c-lista").replaceChildren(...lineas.map(lineaCarrito));
+  $(".c-total span").textContent = n === 1 ? "Total, 1 camiseta" : `Total, ${n} camisetas`; $(".c-total strong").textContent = usd(suma);
+  $("footer .wa", carrito).href = enlaceWa(mensajeCarrito(n, suma));
+}
+function abrirCarrito() { if (!carrito.open) { carrito.classList.remove("saliendo"); carrito.showModal(); $(".c-lista").scrollTop = 1e6; } }
+function cerrarCarrito(despues) {
+  if (!carrito.open) return;
+  carrito.classList.add("saliendo");
+  setTimeout(() => { carrito.close(); carrito.classList.remove("saliendo"); despues?.(); }, quieto.matches ? 0 : 300);
+}
+$(".abre-carrito").addEventListener("click", () => { abrirCarrito(); });
+$(".cierra", carrito).addEventListener("click", () => cerrarCarrito());
+carrito.addEventListener("click", e => { if (e.target === carrito) cerrarCarrito(); });
+carrito.addEventListener("cancel", e => { e.preventDefault(); cerrarCarrito(); });
+$(".c-vacio button").addEventListener("click", () => cerrarCarrito(irColeccion));
+$(".vaciar").addEventListener("click", () => { lineas = []; guardar(); pintarCarrito(); $(".cierra", carrito).focus({ focusVisible: false }); });
+addEventListener("storage", e => { if (e.key === LLAVE) { leer(); pintarCarrito(); } });
+leer(); pintarCarrito();
+
+/* 5a · MEDIDAS EN CM ---------------------------------------------- */
+const guia = $("#guia");
+let tallaMarcada = "";
+function pintarMedidas(version) {
+  $("tbody", guia).replaceChildren(...MEDIDAS[version].map(m => {
+    const tr = nodo("tr", m.talla === tallaMarcada ? "tuya" : ""), th = nodo("th", "", m.talla); th.scope = "row";
+    if (version === "Retro" && !CATALOGO.some(c => c.version === version && c.talla === m.talla)) th.append(nodo("small", "", "fuera de esta colección"));
+    tr.append(th, nodo("td", "", m.ancho), nodo("td", "", m.largo)); return tr;
+  }));
+  $(".g-calce").textContent = CORTE[version] + (version === "Retro" ? " Es el corte de toda la Colección 1." : " Solo para camisetas de la temporada actual, bajo pedido.");
+}
+function abrirMedidas(version = "Retro", talla = "") {
+  tallaMarcada = talla; $(".g-aviso").hidden = MEDIDAS.confirmadas;
+  segmento($("#g-version"), "g-version", [["Retro", "Retro"], ["Fan Version", "Fan"], ["Player Version", "Player"]], version, pintarMedidas);
+  pintarMedidas(version); guia.showModal(); $(".g-in").scrollTop = 0;
+}
+$$("[data-medidas]").forEach(b => b.addEventListener("click", () => b.dataset.medidas === "modal" ? abrirMedidas(abiertaCamiseta.version, abiertaCamiseta.talla) : abrirMedidas()));
+$(".cierra", guia).addEventListener("click", () => guia.close());
+guia.addEventListener("click", e => { if (e.target === guia) guia.close(); });
 
 /* 5 · TALLAS ------------------------------------------------------ */
 const orden = ["S", "M", "L"], eleccion = { talla: "M", calce: "normal" };
@@ -208,12 +318,15 @@ function calcular() {
   const pinta = (id, version, talla) => {
     const st = $("#r-" + id), b = $("#b-" + id), txt = talla || "XL";
     if (st.textContent !== txt) { st.textContent = txt; st.classList.remove("cambia"); void st.offsetWidth; st.classList.add("cambia"); }
+    if (version !== "Retro") {   /* Fan y Player: temporada actual */
+      b.textContent = "Bajo pedido"; b.onclick = () => $("#temporada").scrollIntoView({ behavior: quieto.matches ? "auto" : "smooth" }); return;
+    }
     const n = CATALOGO.filter(c => c.version === version && c.talla === talla).length;
     b.disabled = !n;
-    b.textContent = !talla ? "No disponible en esta colección" : !n ? "Sin modelos en esta talla" : n === 1 ? "Ver 1 modelo" : `Ver ${n} modelos`;
-    b.onclick = () => { ponFiltro(talla, version); irColeccion(); };
+    b.textContent = !n ? "Sin modelos en esta talla" : n === 1 ? "Ver 1 modelo" : `Ver ${n} modelos`;
+    b.onclick = () => { ponFiltro(talla, "Todas"); irColeccion(); };
   };
-  pinta("fan", "Fan Version", orden[i]); pinta("player", "Player Version", player);
+  pinta("retro", "Retro", orden[i]); pinta("fan", "Fan Version", orden[i]); pinta("player", "Player Version", player);
 }
 segmento($("#t-talla"), "tu-talla", orden.map(t => [t, t]), "M", v => { eleccion.talla = v; calcular(); });
 segmento($("#t-calce"), "calce", [["normal", "Normal"], ["ajustada", "Ajustada"]], "normal", v => { eleccion.calce = v; calcular(); });
