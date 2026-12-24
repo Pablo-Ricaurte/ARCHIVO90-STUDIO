@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Archivo 90 Studio</title>
-<meta name="claude:search" content="Tienda de camisetas de fútbol retro de Archivo 90 Studio, en Quito. Un hero con video que avanza con el scroll, catálogo de 10 camisetas con filtros por talla y versión, comparativa Fan y Player, guía de tallas y pedido por WhatsApp. Fondo negro con rojo vino y beige.">
-<meta name="description" content="Camisetas de fútbol retro en Quito, con envíos a todo el Ecuador. Colección 1: Retro Magic Collection, Fan y Player Version a $48 USD.">
+<meta name="claude:search" content="Tienda de camisetas de fútbol retro de Archivo 90 Studio, en Quito. Un hero con video que avanza con el scroll, catálogo de 10 camisetas retro con filtro por talla, bloque de temporada actual bajo pedido, comparativa Fan y Player, guía de tallas y pedido por WhatsApp. Fondo negro con rojo vino y beige.">
+<meta name="description" content="Camisetas de fútbol retro en Quito, con envíos a todo el Ecuador. Colección 1: Retro Magic Collection a $48 USD. Fan y Player Version de la temporada actual, bajo pedido.">
 <meta name="theme-color" content="#0A0A0A">
 <!-- PASO AL PUBLICAR: pon aquí la dirección final de la web -->
 <meta property="og:title" content="Archivo 90 Studio">
-<meta property="og:description" content="10 joyas históricas, Fan y Player Version, a $48 USD. Quito, Ecuador.">
+<meta property="og:description" content="10 joyas históricas retro a $48 USD. Quito, Ecuador.">
 <meta property="og:image" content="assets/img/og.jpg">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,6 +21,7 @@
 <!-- Íconos reutilizables -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 1.9a8.1 8.1 0 1 1-4.3 15l-.4-.2-2.6.7.7-2.5-.2-.4A8.1 8.1 0 0 1 12 3.9ZM8.6 7.3c-.2 0-.5 0-.7.3-.3.3-1 .9-1 2.2s1 2.6 1.1 2.7c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.7s1.6-.7 1.8-1.3c.2-.6.2-1.2.2-1.3l-.6-.3-1.8-.9c-.3-.1-.4-.1-.6.1l-.8 1c-.2.2-.3.2-.6.1a7.3 7.3 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.4.1-.2 0-.4 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4Z"/></symbol>
+  <symbol id="i-bolsa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5.2 8.2h13.6l1 12.3H4.2Z"/><path d="M8.6 10.6V7a3.4 3.4 0 0 1 6.8 0v3.6"/></g></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
 </svg>
 
@@ -36,6 +37,7 @@
     <div class="acciones">
       <a class="redondo" href="https://www.instagram.com/archivo90studioec" target="_blank" rel="noopener" aria-label="Instagram de Archivo 90 Studio"><svg><use href="#i-ig"/></svg></a>
       <a class="wa compacto" data-wa="hola" target="_blank" rel="noopener" href="https://wa.me/593987451659"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+      <button class="redondo abre-carrito" type="button" aria-label="Abrir carrito"><svg><use href="#i-bolsa"/></svg><b class="globo" hidden></b></button>
       <button class="redondo abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i></button>
     </div>
   </nav>
@@ -61,11 +63,26 @@
   <div class="ancho">
     <header class="cab-col" data-ver>
       <h2>Colección 1:<br>Retro Magic Collection</h2>
-      <div class="cab-precio"><strong>$48 USD</strong><p>10 joyas históricas, Fan &amp; Player Version</p></div>
+      <div class="cab-precio"><strong>$47.99 USD</strong><p>10 joyas históricas, corte retro</p></div>
     </header>
+    <!-- Fan y Player llevan a Temporada Actual. Retro lleva a la explicación completa -->
+    <div class="plugs" data-ver>
+      <a class="plug fan" href="#temporada">
+        <img src="assets/img/macro-fan.webp" alt="" width="1400" height="1050" loading="lazy">
+        <span class="plug-tx"><strong>Fan Version</strong><span>Corte regular, uso diario</span><span>Solo temporada actual</span></span><em>Bajo pedido</em>
+      </a>
+      <a class="plug player" href="#temporada">
+        <img src="assets/img/macro-player.webp" alt="" width="1400" height="1050" loading="lazy">
+        <span class="plug-tx"><strong>Player Version</strong><span>Corte ajustado, tela técnica</span><span>Solo temporada actual</span></span><em>Bajo pedido</em>
+      </a>
+      <a class="plug retro" href="#diferencias">
+        <img src="assets/img/camiseta-base.webp" alt="" width="960" height="1200" loading="lazy">
+        <span class="plug-tx"><strong>Versión Retro</strong><span>Corte híbrido entre slim fit y clásico. Ajuste estilizado sin perder comodidad.</span></span><em>Colección 1</em>
+      </a>
+    </div>
     <form class="filtros" data-ver aria-label="Filtros del catálogo">
       <fieldset><legend>Talla</legend><div class="seg" id="f-talla"></div></fieldset>
-      <fieldset><legend>Versión</legend><div class="seg" id="f-version"></div></fieldset>
+      <fieldset class="por-version"><legend>Versión</legend><div class="seg" id="f-version"></div></fieldset>
       <p class="cuenta" role="status" aria-live="polite"></p>
     </form>
     <ul class="rejilla" id="rejilla"></ul>
@@ -74,10 +91,25 @@
   </div>
 </section>
 
-<!-- 3 · FAN VS. PLAYER -->
+<!-- 3 · TEMPORADA ACTUAL, BAJO PEDIDO (Fan y Player viven aquí) -->
+<!-- Imagen: reemplaza assets/img/temporada-actual.webp (horizontal 4:3, ideal 1600 x 1200 px) -->
+<!-- Equipos: se editan en catalogo.js, en equiposTemporada -->
+<section class="temporada" id="temporada">
+  <div class="ancho">
+    <h2 class="temp-titulo" data-ver>Temporada Actual&nbsp;— <br>Bajo Pedido</h2>
+    <div class="temp-caja" data-ver>
+      <figure><img src="assets/img/temporada-actual.webp" width="1600" height="1200" loading="lazy" alt="Camisetas de la temporada actual, disponibles bajo pedido"></figure>
+      <div class="temp-tx">
+        <p>¿Buscas la camiseta que tu equipo usa hoy? La conseguimos bajo pedido, en Fan Version o Player Version.</p>
+        <div class="equipos" hidden><h3>Equipos disponibles bajo pedido</h3><ul><li><button class="ver-equipos" type="button">Ver los 20 equipos</button></li></ul></div>
+        <a class="wa" data-wa="temporada" target="_blank" rel="noopener" href="https://wa.me/593987451659?text=Hola%2C%20quiero%20consultar%20una%20camiseta%20de%20temporada%20actual%20bajo%20pedido%20%28Fan%20o%20Player%20Version%29."><svg><use href="#i-wa"/></svg><span>Consultar un equipo</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="versiones" id="versiones">
   <div class="ancho">
-    <h2 data-ver>¿Fan o Player?</h2>
+    <div class="ver-cab" data-ver><h2>¿Fan o Player?</h2><p>Disponibles solo en camisetas de la temporada actual, bajo pedido.</p></div>
     <div class="duo">
       <article class="ver player" data-ver>
         <figure><img src="assets/img/macro-player.webp" width="1400" height="1050" loading="lazy" alt="Tejido técnico microperforado con emblema termosellado"></figure>
@@ -85,7 +117,7 @@
           <h3>Player Version</h3><p class="corte">Corte ajustado, Slim Fit</p>
           <p>Diseñada para rendimiento en cancha. Reduce el exceso de tela y usa un tejido técnico más ligero, elástico y microperforado, con escudos y logos termosellados.</p>
           <p class="consejo">Si prefieres un calce normal o dudas entre dos tallas, sube una talla.</p>
-          <button class="boton" type="button" data-filtra="Player Version">Ver Player Version</button>
+          <a class="boton" data-wa="Player Version" target="_blank" rel="noopener" href="#temporada">Consultar Player Version</a>
         </div>
       </article>
       <article class="ver fan" data-ver>
@@ -93,10 +125,25 @@
         <div class="ver-tx">
           <h3>Fan Version</h3><p class="corte">Corte regular, Clásico</p>
           <p>Pensada para uso diario, calle y colección. Poliéster más grueso y resistente, con escudos y logos bordados.</p>
-          <p class="consejo">Calce fiel a tu talla habitual. En modelos retro puede sentirse ligeramente más amplia.</p>
-          <button class="boton" type="button" data-filtra="Fan Version">Ver Fan Version</button>
+          <p class="consejo">Calce fiel a tu talla habitual.</p>
+          <a class="boton" data-wa="Fan Version" target="_blank" rel="noopener" href="#temporada">Consultar Fan Version</a>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3b · DIFERENCIAS A FONDO -->
+<section class="diferencias" id="diferencias">
+  <div class="ancho">
+    <h2 data-ver>Retro, Fan y Player, a fondo.</h2>
+    <div class="dif" data-ver>
+      <article class="d-retro"><h3>Versión Retro</h3><p class="d-donde">Colección 1</p>
+        <dl><div><dt>Corte</dt><dd>Híbrido, entre slim fit y clásico.</dd></div><div><dt>Hechura</dt><dd>Diseño fiel de época.</dd></div><div><dt>Ideal para</dt><dd>Uso diario y colección.</dd></div></dl></article>
+      <article class="d-fan"><h3>Fan Version</h3><p class="d-donde">Solo temporada actual, bajo pedido</p>
+        <dl><div><dt>Corte</dt><dd>Regular, recto y más holgado.</dd></div><div><dt>Hechura</dt><dd>Tela cómoda, con escudos bordados o cosidos.</dd></div><div><dt>Ideal para</dt><dd>El día a día.</dd></div></dl></article>
+      <article class="d-player"><h3>Player Version</h3><p class="d-donde">Solo temporada actual, bajo pedido</p>
+        <dl><div><dt>Corte</dt><dd>Ajustado, slim fit.</dd></div><div><dt>Hechura</dt><dd>Tela técnica liviana y transpirable, con microperforaciones y escudos termosellados.</dd></div><div><dt>Ideal para</dt><dd>Jugar. Es el tipo de corte y tela que usan los jugadores en cancha.</dd></div></dl></article>
     </div>
   </div>
 </section>
@@ -106,9 +153,9 @@
   <div class="ancho">
     <h2 data-ver>Pedir toma tres pasos.</h2>
     <ol class="pasos">
-      <li data-ver><b>1</b><div><h3>Elige tu camiseta</h3><p>Filtra por talla y versión, abre la que te gusta y escoge el dorsal.</p></div></li>
-      <li data-ver><b>2</b><div><h3>Toca Pedir por WhatsApp</h3><p>El mensaje sale listo con el modelo, la versión, la talla y el dorsal. Solo lo envías.</p></div></li>
-      <li data-ver><b>3</b><div><h3>Coordinamos contigo</h3><p>Confirmamos tu pedido y acordamos el pago y el envío en el mismo chat.</p></div></li>
+      <li data-ver><b>1</b><div><h3>Elige tu camiseta</h3><p>Filtra por talla, abre la que te gusta y escoge el dorsal.</p></div></li>
+      <li data-ver><b>2</b><div><h3>Agrégala al carrito</h3><p>Suma todas las que quieras y revisa el total. Si es una sola, puedes pedirla directo por WhatsApp.</p></div></li>
+      <li data-ver><b>3</b><div><h3>Finaliza por WhatsApp</h3><p>El mensaje sale listo, solo lo envías. Confirmamos tu pedido y acordamos el pago y el envío en el mismo chat.</p></div></li>
     </ol>
   </div>
 </section>
@@ -117,27 +164,43 @@
 <section class="tallas" id="tallas">
   <div class="ancho tallas-in">
     <div class="silueta" data-ver>
-      <svg viewBox="0 0 520 500" role="img" aria-label="La Player Version es más angosta que la Fan Version">
+      <svg viewBox="0 0 520 500" role="img" aria-label="Comparación de cortes: la Fan es la más amplia, la Retro queda en el medio y la Player es la más ajustada">
         <path class="s-fan" d="M196 42C214 68 306 68 324 42L392 66L488 158L426 220L392 190L394 462C330 474 190 474 126 462L128 190L94 220L32 158L128 66Z"/>
         <path class="s-player" d="M206 48C222 72 298 72 314 48L374 72L448 158L402 200L368 172C360 250 362 360 366 446C318 456 202 456 154 446C158 360 160 250 152 172L118 200L72 158L146 72Z"/>
-        <g class="s-nota"><path d="M394 330H366M126 330H154"/><text x="260" y="300" text-anchor="middle">Player</text><text x="260" y="492" text-anchor="middle" class="t-fan">Fan</text></g>
+        <path class="s-retro" d="M201 45C218 70 302 70 319 45L383 69L468 158L414 210L380 181C376 255 378 360 380 454C324 465 196 465 140 454C142 360 144 255 140 181L106 210L52 158L137 69Z"/>
+        <g class="s-nota"><path d="M394 290H424M379 335H424M364 380H424"/><text x="432" y="297" class="t-fan">Fan</text><text x="432" y="342">Retro</text><text x="432" y="387">Player</text></g>
       </svg>
-      <p>La Player viene más ajustada que la Fan en la misma talla.</p>
+      <p>La Retro queda en el medio: entallada, sin llegar a lo ajustado de la Player.</p>
     </div>
     <div class="calc" data-ver>
       <h2>Encuentra tu talla.</h2>
       <fieldset><legend>Tu talla de siempre</legend><div class="seg grande" id="t-talla"></div></fieldset>
       <fieldset><legend>Cómo te gusta que quede</legend><div class="seg" id="t-calce"></div></fieldset>
       <div class="resultado" role="status" aria-live="polite">
+        <div class="r r-retro"><span>Retro, Colección 1</span><strong id="r-retro"></strong><button type="button" id="b-retro"></button></div>
         <div class="r r-fan"><span>Fan Version</span><strong id="r-fan"></strong><button type="button" id="b-fan"></button></div>
         <div class="r r-player"><span>Player Version</span><strong id="r-player"></strong><button type="button" id="b-player"></button></div>
       </div>
-      <p class="chico">Esta colección viene en S, M y L. No hay XL.</p>
+      <p class="chico">La Colección 1 Retro viene en S, M y L. No hay XL. Fan y Player son de la temporada actual, bajo pedido.</p>
+      <button class="boton borde" type="button" data-medidas>Ver medidas en cm</button>
     </div>
   </div>
 </section>
 
-<!-- 6 · INSTAGRAM -->
+<!-- 6 · BALLENITA FC -->
+<!-- Foto del equipo: reemplaza assets/img/ballenita-fc.webp (horizontal, ideal 2000 x 1125 px) -->
+<section class="ballenita" id="ballenita">
+  <div class="ancho">
+    <h2 data-ver>Nosotros vestimos al FC Ballenita </h2>
+    <figure data-ver><img src="assets/img/ballenita-fc.webp" width="1920" height="1080" loading="lazy" alt="Camiseta del Ballenita FC, con el escudo de la ballena bordado"></figure>
+    <div class="bal-tx" data-ver>
+      <p>Es nuestro club. Diseñamos su camiseta desde cero: el azul, el patrón lavanda, el escudo y el dorsal.</p>
+      <p>Ponemos el mismo ojo en cada camiseta que elegimos para la colección. La tela, el bordado, la costura. Si no la usaríamos nosotros, no entra al archivo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · INSTAGRAM -->
 <section class="insta" aria-label="Instagram">
   <div class="insta-fondo" aria-hidden="true"></div>
   <div class="ancho" data-ver>
@@ -175,13 +238,58 @@
     <div class="m-tx">
       <span class="sello"></span>
       <h2 id="m-nombre"></h2><p class="m-det"></p>
-      <dl><div><dt>Talla</dt><dd class="m-talla"></dd></div><div><dt>Precio</dt><dd>$48 USD</dd></div></dl>
+      <div class="m-datos"><dl><div><dt>Talla</dt><dd class="m-talla"></dd></div><div><dt>Precio</dt><dd>$47.99 USD</dd></div></dl><button class="enlace" type="button" data-medidas="modal">Guía de tallas</button></div>
       <fieldset class="m-dorsal"><legend>Dorsal</legend><div class="seg"></div>
         <div class="m-libre" hidden><label for="l-nombre">Nombre<input id="l-nombre" maxlength="14" autocomplete="off"></label><label for="l-num">Número<input id="l-num" inputmode="numeric" maxlength="2" autocomplete="off"></label></div>
       </fieldset>
       <p class="m-nota"></p><p class="m-calce"></p>
-      <div class="m-cta"><a class="wa ancho-total" target="_blank" rel="noopener" href="#"><svg><use href="#i-wa"/></svg><span>Pedir por WhatsApp</span></a></div>
+      <div class="m-cta"><button class="boton claro agregar" type="button">Agregar al carrito</button><a class="wa" target="_blank" rel="noopener" href="#" aria-label="Pedir solo esta camiseta por WhatsApp"><svg><use href="#i-wa"/></svg><span>Pedir ya</span></a></div>
     </div>
+  </div>
+</dialog>
+
+<!-- EQUIPOS DE TEMPORADA ACTUAL: la lista se edita en catalogo.js -->
+<dialog class="modal ventana-equipos" id="equipos" aria-labelledby="q-titulo">
+  <div class="q-in">
+    <button class="redondo cierra" type="button" aria-label="Cerrar lista de equipos"><i></i><i></i></button>
+    <h2 id="q-titulo">Equipos disponibles bajo pedido (Temporada Actual)</h2>
+    <p>Disponibles en Fan Version y Player Version. Selecciona un equipo para consultarlo por WhatsApp.</p>
+    <div class="q-grupos"></div>
+  </div>
+</dialog>
+
+<!-- CARRITO -->
+<dialog class="carrito" id="carrito" aria-labelledby="c-titulo">
+  <div class="c-in">
+    <header><h2 id="c-titulo">Tu carrito</h2><button class="redondo cierra" type="button" aria-label="Cerrar carrito"><i></i><i></i></button></header>
+    <ul class="c-lista"></ul>
+    <div class="c-vacio"><p>Todavía no agregas camisetas.</p><button class="boton borde" type="button">Ver la colección</button></div>
+    <footer>
+      <p class="c-total" role="status" aria-live="polite"><span></span><strong></strong></p>
+      <p class="chico">El envío se coordina por WhatsApp.</p>
+      <a class="wa ancho-total" target="_blank" rel="noopener" href="#"><svg><use href="#i-wa"/></svg><span>Finalizar pedido por WhatsApp</span></a>
+      <button class="enlace vaciar" type="button">Vaciar carrito</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- GUÍA DE TALLAS EN CM -->
+<dialog class="modal guia" id="guia" aria-labelledby="g-titulo">
+  <div class="g-in">
+    <button class="redondo cierra" type="button" aria-label="Cerrar guía de tallas"><i></i><i></i></button>
+    <h2 id="g-titulo">Guía de tallas</h2>
+    <fieldset><legend>Versión</legend><div class="seg" id="g-version"></div></fieldset>
+    <div class="g-cuerpo">
+      <svg viewBox="0 0 236 220" aria-hidden="true">
+        <path class="g-cam" d="M82 22C90 34 130 34 138 22L160 34L190 74L176 92L168 86L169 200H51L52 86L44 92L30 74L60 34Z"/>
+        <g class="g-cota"><path d="M54 104H166M54 98v12M166 98v12"/><path d="M200 24V200M194 24h12M194 200h12"/></g>
+        <text x="110" y="126" text-anchor="middle">Ancho</text><text transform="translate(222 112) rotate(90)" text-anchor="middle">Largo</text>
+      </svg>
+      <table><thead><tr><th scope="col">Talla</th><th scope="col">Ancho</th><th scope="col">Largo</th></tr></thead><tbody></tbody></table>
+    </div>
+    <p class="g-calce"></p>
+    <p class="chico">Medidas en centímetros, con la camiseta extendida. Compáralas con una tuya que te quede bien.</p>
+    <p class="chico g-aviso">Son medidas de referencia y pueden variar unos 2 cm según el modelo. Pídenos las exactas por WhatsApp.</p>
   </div>
 </dialog>
 
